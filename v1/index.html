@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snak · A private smart home for the villa you already own</title>
+<meta name="description" content="Snak turns an existing villa into a private smart home: no cloud, no renovation, turnkey from 14 days, with a local AI concierge.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0908'/><path d='M9 21c3-8 11-8 14 0' stroke='%23e9b46c' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Snak">snak</a>
+  <div class="bar__right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <a class="bar__cta" href="#audit" data-i18n="cta">Book a home audit</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1 · Пробуждение: scrub, свет загорается под колесом -->
+  <section class="act-hero" data-sc-act="scrub" data-sc-span="2.4" data-sc-dwell="0.32" data-sc-clip-map="travel" data-sc-drift="#0b0908">
+    <div data-sc-stage>
+      <img class="sc-stage__poster" src="assets/hero.webp" alt="" width="1920" height="1080">
+      <video data-sc-scrub data-sc-src="assets/hero.mp4" data-sc-src-mobile="assets/hero-m.mp4" muted playsinline></video>
+      <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+      <div class="sc-copy sc-copy--lead hero__copy" data-sc-cue="0 0.7 0">
+        <h1 class="sc-display sc-display--xl" data-i18n="hero.h">The house you already own, finally awake.</h1>
+        <p class="sc-lede" data-i18n="hero.p">Snak turns the villa you live in into a private smart home, without the cloud and without builders.</p>
+      </div>
+      <p class="hero__later sc-body" data-sc-cue="0.72" data-i18n="hero.later">Every light you just saw came on by itself.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Приватность: pin, щит смыкается над домом -->
+  <section class="act-privacy" data-sc-act="pin" data-sc-span="2.8" data-sc-drift="#06080b">
+    <div data-sc-stage class="privacy">
+      <img class="privacy__bg" src="assets/privacy.webp" alt="" data-sc-parallax="-0.5" width="1920" height="1080">
+      <svg class="shield" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="hex" width="42" height="36" patternUnits="userSpaceOnUse">
+            <path d="M10.5 0h21l10.5 18-10.5 18h-21L0 18z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+          </pattern>
+          <clipPath id="dome"><path d="M80 640 A700 600 0 0 1 1480 640 Z"/></clipPath>
+        </defs>
+        <g class="shield__fill" clip-path="url(#dome)"><rect width="1600" height="900" fill="url(#hex)"/></g>
+        <path class="shield__arc" d="M80 640 A700 600 0 0 1 1480 640" pathLength="1"/>
+        <line class="shield__base" x1="40" y1="640" x2="1520" y2="640"/>
+        <g class="packets"></g>
+      </svg>
+      <div class="sc-scrim sc-scrim--left" aria-hidden="true"></div>
+      <div class="privacy__lines">
+        <p class="pl pl--q" data-sc-cue="0 0.3 0" data-sc-kinetic="words" data-i18n="priv.1">Most smart homes report to a server you will never see.</p>
+        <p class="pl" data-sc-cue="0.26 0.56" data-sc-kinetic="words" data-i18n="priv.2">Snak keeps the brain inside the house.</p>
+        <p class="pl" data-sc-cue="0.52 0.82" data-sc-kinetic="words" data-i18n="priv.3">Away from home, you reach it through your own encrypted VPN. Cameras record to a drive in your utility room.</p>
+        <p class="pl pl--last" data-sc-cue="0.78" data-sc-kinetic="words" data-i18n="priv.4">If the internet goes down, the house keeps working.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Вечер: scrub, шторы закрываются -->
+  <section class="act-curtains" data-sc-act="scrub" data-sc-span="2.0" data-sc-dwell="0.3" data-sc-clip-map="travel" data-sc-drift="#0d0a08">
+    <div data-sc-stage>
+      <img class="sc-stage__poster" src="assets/curtains.webp" alt="" width="1920" height="1080">
+      <video data-sc-scrub data-sc-src="assets/curtains.mp4" data-sc-src-mobile="assets/curtains-m.mp4" muted playsinline></video>
+      <div class="sc-scrim sc-scrim--trail" aria-hidden="true"></div>
+      <div class="sc-copy sc-copy--trail" data-sc-cue="0.12 0.97 0.3">
+        <h2 class="sc-display sc-display--lg" data-i18n="cur.h">Sunset closes the curtains for you.</h2>
+        <p class="sc-body" data-i18n="cur.p">At dusk the curtains glide shut, the light settles at the level you like, and the bedroom is ready before you are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Без ремонта: flow + reveal до/после -->
+  <section class="sc-section act-reno" data-sc-act="flow" data-sc-drift="#14110e">
+    <div class="sc-wrap reno">
+      <div class="reno__text sc-stack" data-sc-in data-sc-stagger="80">
+        <h2 class="sc-display sc-display--lg" data-i18n="reno.h">No renovation. Your walls stay closed.</h2>
+        <p class="sc-body" data-i18n="reno.p">Small modules go behind the switches you already have. No chasing walls, no dust on the sofa, no builders for months.</p>
+        <ol class="steps">
+          <li><span data-i18n="reno.s1">Audit</span></li>
+          <li><span data-i18n="reno.s2">Plan and quote</span></li>
+          <li><span data-i18n="reno.s3">Installation</span></li>
+          <li><span data-i18n="reno.s4">Handover</span></li>
+        </ol>
+        <p class="reno__days"><span class="reno__from" data-i18n="reno.from">From</span><span class="reno__num">14</span><span data-i18n="reno.days">days, turnkey</span></p>
+      </div>
+      <figure class="compare">
+        <img class="compare__before" src="assets/reno.webp" alt="" width="1920" height="1080">
+        <div class="compare__after" data-sc-reveal="left" data-sc-reveal-at="0.2 0.65">
+          <img src="assets/install.webp" alt="" width="1920" height="1080">
+        </div>
+        <figcaption><span class="tag tag--before" data-i18n="reno.before">The usual way</span><span class="tag tag--after" data-i18n="reno.after">The Snak way</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 · Энергия (пик): pin + своя схема. Солнце можно тянуть пальцем -->
+  <section class="act-energy" id="energy" data-sc-act="pin" data-sc-span="4.2" data-sc-drift="#0a0c10">
+    <div data-sc-stage class="energy">
+      <img class="energy__bg" src="assets/energy.webp" alt="" data-sc-parallax="-0.4" width="1920" height="1080">
+      <div class="energy__veil" aria-hidden="true"></div>
+      <div class="energy__copy" data-sc-cue="0 0.96 0">
+        <h2 class="sc-display sc-display--lg" data-i18n="en.h">Your roof, your car and your pool, on one schedule.</h2>
+        <p class="sc-body" data-i18n="en.p">The house learns when your panels produce the most and moves the heavy jobs there: charging the car, heating the pool, running the heat pump.</p>
+        <p class="energy__hint" data-i18n="en.hint">Drag the sun to move through the day.</p>
+      </div>
+      <div class="panel" aria-live="polite">
+        <svg class="sky" viewBox="0 0 600 220" aria-label="Time of day">
+          <path class="sky__arc" d="M40 200 Q300 -60 560 200" />
+          <g class="sun" tabindex="0" role="slider" aria-valuemin="6" aria-valuemax="22" aria-valuenow="9" aria-label="Hour of the day">
+            <circle class="sun__halo" r="30"/>
+            <circle class="sun__core" r="17"/>
+          </g>
+          <text class="sky__clock" x="300" y="212" text-anchor="middle">09:00</text>
+        </svg>
+        <svg class="flows" viewBox="0 0 600 250" aria-hidden="true">
+          <path class="flow" data-flow="solar-home" d="M300 52 L300 104"/>
+          <path class="flow flow--grid" data-flow="grid-home" d="M138 125 L242 125"/>
+          <path class="flow" data-flow="home-ev" d="M268 146 C258 180 200 176 178 198"/>
+          <path class="flow" data-flow="home-pool" d="M332 146 C342 180 400 176 422 198"/>
+          <g class="node node--solar" transform="translate(300 32)"><rect x="-74" y="-20" width="148" height="40" rx="10"/><text y="5" text-anchor="middle" data-i18n="en.n.solar">Solar panels</text></g>
+          <g class="node node--grid" transform="translate(82 125)"><rect x="-56" y="-20" width="112" height="40" rx="10"/><text y="5" text-anchor="middle" data-i18n="en.n.grid">Grid</text></g>
+          <g class="node node--home is-on" transform="translate(300 125)"><rect x="-58" y="-20" width="116" height="40" rx="10"/><text y="5" text-anchor="middle" data-i18n="en.n.home">House</text></g>
+          <g class="node node--ev" transform="translate(160 220)"><rect x="-70" y="-20" width="140" height="40" rx="10"/><text y="5" text-anchor="middle" data-i18n="en.n.ev">Car charger</text></g>
+          <g class="node node--pool" transform="translate(440 220)"><rect x="-70" y="-20" width="140" height="40" rx="10"/><text y="5" text-anchor="middle" data-i18n="en.n.pool">Pool heating</text></g>
+        </svg>
+        <svg class="day" viewBox="0 0 600 130" aria-hidden="true">
+          <g class="day__ticks"></g>
+          <path class="day__solar" d=""/>
+          <rect class="load load--ev" y="70" height="16" rx="6"/>
+          <rect class="load load--pool" y="92" height="16" rx="6"/>
+          <line class="day__now" y1="4" y2="112"/>
+        </svg>
+        <div class="legend">
+          <span class="legend__sun" data-i18n="en.l.sun">Sun on the panels</span>
+          <span class="legend__ev" data-i18n="en.l.ev">Car charging</span>
+          <span class="legend__pool" data-i18n="en.l.pool">Pool heating</span>
+          <span class="legend__old" data-i18n="en.l.old">Usual time</span>
+        </div>
+        <p class="status" data-i18n-dyn="status">Morning. The panels are waking up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Консьерж: flow, разговор по репликам -->
+  <section class="sc-section act-concierge" data-sc-act="flow" data-sc-drift="#100d0b">
+    <div class="sc-wrap concierge">
+      <figure class="concierge__img" data-sc-reveal="iris" data-sc-reveal-at="0.1 0.5">
+        <img src="assets/concierge.webp" alt="" width="1920" height="1080">
+      </figure>
+      <div class="concierge__text">
+        <h2 class="sc-display sc-display--lg" data-sc-in data-i18n="con.h">A concierge that lives in the house.</h2>
+        <p class="sc-body" data-sc-in data-i18n="con.p">Talk to it like a person. It runs on a local AI, so it works offline and keeps what it hears to itself.</p>
+        <ul class="chat" data-sc-in data-sc-stagger="420">
+          <li class="me" data-i18n="con.1">Movie night.</li>
+          <li class="it" data-i18n="con.2">Curtains closing. Lights at twenty percent. Enjoy the film.</li>
+          <li class="me" data-i18n="con.3">Did I leave the garage open?</li>
+          <li class="it" data-i18n="con.4">It closed at 18:42, right after you parked.</li>
+          <li class="me" data-i18n="con.5">Who else hears this?</li>
+          <li class="it" data-i18n="con.6">Only you. I live in a small box in your utility room, not in a data center.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Сценарии: pan, горизонтальная лента -->
+  <section class="act-scenes" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#0b0908">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.08">
+        <div class="rail__lead">
+          <h2 class="sc-display sc-display--md" data-i18n="sc.h">The house notices before you do.</h2>
+          <p class="sc-body" data-i18n="sc.p">A few of the routines we set up most. If you can describe it, we can automate it.</p>
+        </div>
+        <article class="scene">
+          <div class="scene__media" data-sc-tilt="5">
+            <video class="scene__loop" src="assets/awning.mp4" poster="assets/awning.webp" muted playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          <h3 data-i18n="sc.rain.h">Rain starts</h3><p data-i18n="sc.rain.p">The awning rolls in before the cushions get wet.</p>
+        </article>
+        <article class="scene"><div class="scene__media" data-sc-tilt="5"><img src="assets/leak.webp" alt="" loading="lazy"></div>
+          <h3 data-i18n="sc.leak.h">A drop under the sink</h3><p data-i18n="sc.leak.p">The water valve closes and your phone gets one calm message.</p></article>
+        <article class="scene"><div class="scene__media" data-sc-tilt="5"><img src="assets/away.webp" alt="" loading="lazy"></div>
+          <h3 data-i18n="sc.away.h">A week away</h3><p data-i18n="sc.away.p">Lights come and go as if someone is home, and the cameras record to the house, not to a cloud.</p></article>
+        <article class="scene"><div class="scene__media" data-sc-tilt="5"><img src="assets/sunrise.webp" alt="" loading="lazy"></div>
+          <h3 data-i18n="sc.sun.h">Morning</h3><p data-i18n="sc.sun.p">The curtains open slowly with the daylight, ten minutes before your alarm.</p></article>
+        <article class="scene"><div class="scene__media" data-sc-tilt="5"><img src="assets/heat.webp" alt="" loading="lazy"></div>
+          <h3 data-i18n="sc.heat.h">A heatwave</h3><p data-i18n="sc.heat.p">The shades come down before noon, so the AC is not fighting the sun all afternoon.</p></article>
+        <article class="scene"><div class="scene__media" data-sc-tilt="5"><img src="assets/garden.webp" alt="" loading="lazy"></div>
+          <h3 data-i18n="sc.garden.h">Rain in the forecast</h3><p data-i18n="sc.garden.p">The garden skips tonight's watering.</p></article>
+        <article class="scene"><div class="scene__media" data-sc-tilt="5"><img src="assets/night.webp" alt="" loading="lazy"></div>
+          <h3 data-i18n="sc.night.h">3 a.m., a glass of water</h3><p data-i18n="sc.night.p">A low line of light shows the way. Nothing else in the house wakes up.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Аудит: pin, страница останавливается и слушает -->
+  <section id="audit" class="act-close" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#0b0908">
+    <div data-sc-stage class="close">
+      <img class="close__bg" src="assets/close.webp" alt="" width="1920" height="1080">
+      <div class="close__veil" aria-hidden="true"></div>
+      <div class="close__inner" data-sc-cue="0.05">
+        <h2 class="sc-display sc-display--lg" data-i18n="cl.h">Let's walk through your house.</h2>
+        <p class="sc-body" data-i18n="cl.p">On the audit we look at what you already have and show you what Snak would change, before any work starts.</p>
+        <ul class="close__facts">
+          <li data-i18n="cl.f1">Support from real people, 24/7</li>
+          <li data-i18n="cl.f2">Your data never leaves the house</li>
+          <li data-i18n="cl.f3">Turnkey from 14 days</li>
+        </ul>
+        <form class="audit" novalidate>
+          <label><span data-i18n="f.name">Name</span><input name="name" autocomplete="name" required></label>
+          <label><span data-i18n="f.phone">Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" required></label>
+          <label><span data-i18n="f.area">Area or urbanization</span><input name="area" autocomplete="address-level2"></label>
+          <button class="cta" type="submit" data-sc-magnet="0.2" data-i18n="cta">Book a home audit</button>
+          <p class="audit__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <footer class="foot">
+        <span class="mark mark--small">snak</span>
+        <span data-i18n="foot">Private smart homes for existing villas. Madrid.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
