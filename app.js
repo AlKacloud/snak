@@ -190,6 +190,27 @@
     resplit();
   });
 
+  /* Какую версию видео грузить. Движок берёт вертикальную телефонную версию
+     на любом сенсорном экране и на любом окне уже 860px, то есть и на iPad,
+     и на телефоне, повёрнутом горизонтально. Вертикальная версия хороша только
+     на телефоне в портретном положении, поэтому в остальных случаях подставляем
+     в её атрибут горизонтальную 1080p. Клипы грузятся лениво, при подходе к сцене,
+     так что выбор обновляется и после поворота экрана. */
+  var phoneMQ = matchMedia('(max-width: 599px) and (orientation: portrait)');
+  function chooseClips() {
+    var portraitPhone = phoneMQ.matches;
+    var vids = document.querySelectorAll('video[data-sc-scrub]');
+    for (var i = 0; i < vids.length; i++) {
+      var v = vids[i];
+      if (!v.hasAttribute('data-m')) v.setAttribute('data-m', v.getAttribute('data-sc-src-mobile') || '');
+      var m = v.getAttribute('data-m');
+      v.setAttribute('data-sc-src-mobile', portraitPhone && m ? m : v.getAttribute('data-sc-src'));
+    }
+  }
+  chooseClips();
+  addEventListener('resize', chooseClips, { passive: true });
+  if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', chooseClips);
+
   applyLang();
   sc = window.ScrollCraft ? window.ScrollCraft.mount(document.body) : null;
 
@@ -454,6 +475,46 @@
   function node(id, on) { if (E.nodes[id]) E.nodes[id].classList.toggle('is-on', !!on); }
 
   /* ------------------------------------------------------------------ */
+  /* 3б. Объём в ленте сценариев. Наклон от мыши (data-sc-tilt) движок     */
+  /* включает только при мыши. Чтобы 3D было и на телефоне и планшете,     */
+  /* каждая карточка поворачивается от своего места на экране, как в       */
+  /* карусели: в центре смотрит прямо, к краям уходит вглубь.             */
+  /* ------------------------------------------------------------------ */
+  var scenesAct = document.querySelector('.act-scenes');
+  var cards = scenesAct ? [].slice.call(scenesAct.querySelectorAll('.scene')) : [];
+  function tickCards() {
+    var mid = innerWidth / 2;
+    for (var i = 0; i < cards.length; i++) {
+      var r = cards[i].getBoundingClientRect();
+      var d = ((r.left + r.width / 2) - mid) / (innerWidth * 0.62);
+      d = Math.max(-1.4, Math.min(1.4, d));
+      var a = Math.abs(d);
+      cards[i].style.transform = 'perspective(1100px) rotateY(' + (-d * 24).toFixed(2) + 'deg) translateZ(' +
+        (-a * 70).toFixed(1) + 'px) scale(' + (1 - a * 0.06).toFixed(3) + ')';
+      cards[i].style.opacity = (1 - Math.max(0, a - 0.9) * 0.9).toFixed(3);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Панель энергии должна целиком помещаться в экран на любом устройстве: */
+  /* на телефоне в горизонтальном положении высоты мало, панель сжимается. */
+  /* ------------------------------------------------------------------ */
+  var panel = document.querySelector('.panel');
+  function fitPanel() {
+    if (!panel) return;
+    panel.style.setProperty('--fit', '1');
+    var h = panel.offsetHeight;                 // высота без масштаба (transform её не меняет)
+    var copy = document.querySelector('.energy__copy');
+    var stacked = getComputedStyle(panel).top === 'auto';   // телефон: панель снизу, текст сверху
+    var room = stacked && copy ? innerHeight - (copy.offsetTop + copy.offsetHeight) - 24 : innerHeight - 88;
+    var k = Math.max(0.5, Math.min(1, room / h));
+    panel.style.setProperty('--fit', k.toFixed(3));
+  }
+  fitPanel();
+  addEventListener('resize', fitPanel, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPanel);
+
+  /* ------------------------------------------------------------------ */
   /* Цикл кадров для своих сцен                                           */
   /* ------------------------------------------------------------------ */
   var last = performance.now();
@@ -462,6 +523,7 @@
     try {
       if (privacy && shield && onScreen(privacy)) tickPrivacy(dt);
       if (E && onScreen(energy)) tickEnergy();
+      if (cards.length && !reduce && onScreen(scenesAct)) tickCards();
     } catch (err) {
       // ошибка своей сцены не должна ронять остальную страницу
       if (window.console) console.error('[snak]', err);

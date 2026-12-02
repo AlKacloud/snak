@@ -166,7 +166,8 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
   box-shadow: 0 0 0 5px rgba(255, 211, 138, 0.18);
 }
 .panel {
-  position: absolute; z-index: 3; right: var(--gutter); top: 50%; transform: translateY(-50%);
+  position: absolute; z-index: 3; right: var(--gutter); top: 50%;
+  transform: translateY(-50%) scale(var(--fit, 1)); transform-origin: right center;
   width: min(600px, 50vw);
   padding: 18px 20px 16px; border-radius: 22px;
   background: rgba(10, 11, 15, 0.62); border: 1px solid rgba(255, 255, 255, 0.09);
@@ -175,6 +176,7 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
 }
 .panel svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sky__arc { fill: none; stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.2; stroke-dasharray: 3 6; }
+.sky { touch-action: pan-y; }   /* вертикальный свайп листает страницу, горизонтальный двигает солнце */
 .sun { cursor: grab; touch-action: none; outline: none; }
 .sun:active { cursor: grabbing; }
 .sun__core { fill: var(--sun-c, var(--sun)); }
@@ -240,7 +242,8 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
 .rail { gap: clamp(18px, 2.4vw, 34px); padding-inline: var(--gutter); align-items: flex-start; }
 .rail__lead { flex: 0 0 min(400px, 80vw); align-self: center; }
 .rail__lead .sc-body { margin-top: 14px; }
-.scene { flex: 0 0 clamp(270px, 30vw, 440px); }
+/* ширина карточки зависит и от высоты экрана, чтобы на низких экранах она помещалась целиком */
+.scene { flex: 0 0 clamp(240px, min(30vw, 56vh * 1.333), 440px); will-change: transform; }
 .scene__media {
   aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--sc-surface);
   box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.9);
@@ -311,12 +314,13 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
   .energy__copy .sc-display--lg { font-size: 30px; }
   .energy__hint { margin-top: 10px; }
   .energy__veil { background: linear-gradient(180deg, rgba(8, 10, 16, 0.85) 0%, rgba(8, 10, 16, 0.3) 45%, rgba(8, 10, 16, 0.6) 100%), rgba(10, 16, 34, calc(var(--night, 0.4) * 0.72)); }
-  .panel { left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; transform: none; padding: 12px 12px 10px; }
+  .panel { left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; padding: 12px 12px 10px;
+           transform: scale(var(--fit, 1)); transform-origin: center bottom; }
   .flows { margin-top: -6px; }
   .status { font-size: 17px; min-height: 2.5em; margin-top: 8px; }
   .legend { font-size: 11px; gap: 4px 12px; }
 
-  .scene { flex-basis: 76vw; }
+  .scene { flex-basis: min(76vw, 56svh * 1.333); }
   .rail__lead { flex-basis: 78vw; }
 
   .close__veil { background: linear-gradient(180deg, rgba(11, 9, 8, 0.9) 0%, rgba(11, 9, 8, 0.82) 60%, rgba(11, 9, 8, 0.6) 100%); }
@@ -349,3 +353,59 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
 .legend__old::before { background: none !important; border: 1px dashed rgba(243, 235, 224, 0.5); }
 .reno__from { align-self: flex-start; margin-top: 8px; color: var(--sc-ink-soft); font-size: 15px; }
 .shield__cloud { transition: none; }
+
+/* ---------- планшет в портрете (iPad 768–860) и большие телефоны ---------- */
+@media (min-width: 600px) and (max-width: 860px) {
+  .energy__copy { left: 32px; right: 32px; top: 96px; max-width: 560px; }
+  .energy__copy .sc-body { display: block; margin-top: 10px; }
+  .energy__copy .sc-display--lg { font-size: 40px; }
+  .panel { left: 50%; right: auto; width: min(600px, calc(100% - 48px)); bottom: 28px; padding: 18px 20px 16px;
+           transform: translateX(-50%) scale(var(--fit, 1)); transform-origin: center bottom; }
+  .status { font-size: 20px; }
+  .privacy__lines { left: 32px; width: min(560px, calc(100% - 64px)); }
+  .scene { flex-basis: min(46vw, 56svh * 1.333); }
+  .rail__lead { flex-basis: min(420px, 60vw); }
+  .close__inner { padding-inline: 32px; }
+  .audit { grid-template-columns: 1fr 1fr; }
+  .cta { justify-self: start; }
+}
+
+/* ---------- iPad в альбомной ориентации и маленькие ноутбуки ---------- */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .energy__copy { width: min(380px, 36vw); }
+  .energy__copy .sc-display--lg { font-size: clamp(2.4rem, 4.2vw, 3.4rem); }
+  .panel { width: min(540px, 54vw); }
+  .reno, .concierge { gap: 32px; }
+}
+
+/* ---------- телефон, повёрнутый горизонтально: экран низкий ---------- */
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .bar { padding: 8px 16px 18px; }
+  .sc-display--xl { font-size: clamp(30px, 11vh, 52px); }
+  .sc-display--lg { font-size: clamp(26px, 9vh, 40px); }
+  .sc-lede { font-size: 15px; }
+  .hero__copy { max-width: 60vw; }
+  .pl { font-size: clamp(22px, 7.5vh, 34px); }
+  .privacy__lines { padding-top: 64px; width: 56vw; }
+
+  /* энергия: текст слева, панель справа, как на компьютере */
+  .energy__copy { left: 16px; right: auto; top: 50%; width: 36vw; transform: translateY(-50%); }
+  .energy__copy .sc-body { display: none; }
+  .energy__veil { background: linear-gradient(90deg, rgba(8, 10, 16, 0.86) 0%, rgba(8, 10, 16, 0.4) 45%, rgba(8, 10, 16, 0.2) 100%), rgba(10, 16, 34, calc(var(--night, 0.4) * 0.72)); }
+  .panel { left: auto; right: 12px; top: 50%; bottom: auto; width: min(560px, 58vw);
+           transform: translateY(-50%) scale(var(--fit, 1)); transform-origin: right center; }
+
+  .scene { flex-basis: min(46vw, 50svh * 1.333); }
+  .scene h3 { margin-top: 10px; font-size: 20px; }
+  .scene p { font-size: 13px; }
+
+  /* финал: заголовок слева, форма справа, всё в одном экране */
+  .close__inner { width: 100%; padding-top: 44px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .close__inner > .sc-display, .close__inner > .sc-body { grid-column: 1; }
+  .close__inner > .sc-body { font-size: 14px; }
+  .close__facts { display: none; }
+  .audit { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: 1fr; gap: 6px; }
+  .audit input { min-height: 40px; padding: 8px 12px; }
+  .cta { min-height: 44px; padding: 12px 20px; }
+  .foot { bottom: 8px; }
+}
